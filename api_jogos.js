@@ -58,10 +58,45 @@ app.get('/api/jogos/:id', (req, res) => {
 
 });
 
+// CREATE - CADASTRAR NOVO JOGO
+app.post('/api/jogos', (req, res) => {
 
+    let body = req.body;
 
+    if (typeof body === 'string') {
+        try {
+            body = JSON.parse(body);
+        } catch (e) {
+            return res.status(400).json({
+                erro: "Formato JSON inválido no corpo da requisição."
+            });
+        }
+    }
 
+    const { nome, valor } = body || {};
 
+    if (!nome || valor === undefined || valor === null || valor === '') {
+        return res.status(400).json({
+            erro: "Campos 'nome' e 'valor' são obrigatórios."
+        });
+    }
+
+    const novoJogo = {
+        id: jogos.length > 0
+            ? Math.max(...jogos.map(j => j.id)) + 1
+            : 1,
+        nome,
+        valor
+    };
+
+    jogos.push(novoJogo);
+
+    res.status(201).json({
+        mensagem: "Jogo cadastrado com sucesso!",
+        jogo: novoJogo
+    });
+
+});
 
 // Inicialização local
 app.listen(PORT, () => {
