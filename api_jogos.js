@@ -32,7 +32,31 @@ app.get('/', (req, res) => {
     });
 });
 
+// READ - LISTAR TODOS OS JOGOS
+app.get('/api/jogos', (req, res) => {
 
+    res.status(200).json({
+        total: jogos.length,
+        dados: jogos
+    });
+
+});
+
+// READ - BUSCAR JOGO POR ID
+app.get('/api/jogos/:id', (req, res) => {
+
+    const id = parseInt(req.params.id);
+    const jogo = jogos.find(a => a.id === id);
+
+    if (!jogo) {
+        return res.status(404).json({
+            erro: "Jogo não encontrado."
+        });
+    }
+
+    res.status(200).json(jogo);
+
+});
 
 
 
