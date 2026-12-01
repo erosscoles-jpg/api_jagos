@@ -98,6 +98,37 @@ app.post('/api/jogos', (req, res) => {
 
 });
 
+// UPDATE - ATUALIZAR JOGO
+app.put('/api/jogos/:id', (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    const jogo = jogos.find(j => j.id === id);
+
+    if (!jogo) {
+        return res.status(404).json({
+            erro: "Jogo não encontrado."
+        });
+    }
+
+    const { nome, valor } = req.body;
+
+    if (!nome || valor === undefined || valor === null) {
+        return res.status(400).json({
+            erro: "Campos 'nome' e 'valor' são obrigatórios."
+        });
+    }
+
+    jogo.nome = nome;
+    jogo.valor = valor;
+
+    res.status(200).json({
+        mensagem: "Jogo atualizado com sucesso!",
+        jogo: jogo
+    });
+
+});
+
 // Inicialização local
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
