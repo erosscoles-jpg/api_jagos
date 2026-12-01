@@ -128,7 +128,27 @@ app.put('/api/jogos/:id', (req, res) => {
     });
 
 });
+// DELETE /api/jogos/:id - Excluir jogo
+app.delete('/api/jogos/:id', (req, res) => {
 
+    const id = parseInt(req.params.id);
+
+    const indice = jogos.findIndex(j => j.id === id);
+
+    if (indice === -1) {
+        return res.status(404).json({
+            erro: "Jogo não encontrado."
+        });
+    }
+
+    const jogoRemovido = jogos.splice(indice, 1);
+
+    res.status(200).json({
+        mensagem: "Jogo excluído com sucesso!",
+        jogo: jogoRemovido[0]
+    });
+
+});
 // Inicialização local
 app.listen(PORT, () => {
     console.log(`Servidor rodando na porta ${PORT}`);
